@@ -1,0 +1,256 @@
+/* Importar una fuente moderna */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    /* Paleta de colores para Dark Mode inspirada en Guna Yala */
+    --color-principal: #00ADB5; /* Turquesa Brillante */
+    --color-secundario: #FF5722; /* Naranja/Rojo (Molas) */
+    --color-fondo-principal: #222831; /* Negro Oscuro */
+    --color-fondo-secundario: #393E46; /* Gris Oscuro */
+    --color-texto-claro: #EEEEEE; /* Blanco Brillante */
+    --color-borde: #555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-fondo-principal);
+    color: var(--color-texto-claro);
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--color-fondo-secundario);
+    color: var(--color-texto-claro);
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+}
+
+header h1 {
+    font-size: 2.8em;
+    margin-bottom: 5px;
+    color: var(--color-principal); 
+}
+
+/* --- NAVEGACIÓN (Enlaces) --- */
+nav {
+    background-color: var(--color-secundario);
+    text-align: center;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+nav a {
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 5px;
+    /* Transición para el efecto "levantar" */
+    transition: background-color 0.3s, transform 0.2s; 
+    display: inline-block;
+}
+
+nav a:hover, nav a.active {
+    background-color: #e04e1c; 
+    color: var(--color-texto-claro);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: var(--color-fondo-secundario); 
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+    color: var(--color-principal);
+    border-bottom: 2px solid var(--color-secundario);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+/* Imágenes dentro de las secciones */
+section img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- ESTILOS DE TABLA --- */
+.info-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color: var(--color-texto-claro);
+}
+
+.info-tabla th, .info-tabla td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--color-borde);
+}
+
+.info-tabla th {
+    background-color: var(--color-principal);
+    color: var(--color-fondo-principal); 
+    font-weight: bold;
+}
+
+.info-tabla tr:nth-child(even) {
+    background-color: #444; 
+}
+
+/* --- ESTILOS DE MULTIMEDIA (Video) --- */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* --- ESTILOS ESPECÍFICOS PARA EL CARRUSEL --- */
+.carousel-container {
+    max-width: 800px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden; 
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-slide {
+    display: flex; 
+    transition: transform 0.5s ease-in-out; 
+}
+
+.carousel-slide img {
+    width: 100%;
+    flex-shrink: 0; 
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+}
+
+/* Estilos de los Botones (Flechas) */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    z-index: 10; /* Asegura que estén sobre la imagen */
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Estilos para los Puntos */
+.dot-container {
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.active-dot, .dot:hover {
+    background-color: var(--color-principal); 
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #111;
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+/* Media Queries para diseño responsivo */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    nav a {
+        display: block;
+        margin: 5px auto;
+        width: 90%;
+    }
+    .video-container {
+        padding-bottom: 75%;
+    }
+}
+
+/* --- SOLUCIÓN PARA VIDEOS LOCALES DE FORMATO VERTICAL --- */
+
+/* 1. Resetear el padding extra del contenedor de YouTube */
+.video-container.video-local {
+    padding-bottom: 0; /* Elimina la proporción 16:9 que causaba el recorte */
+    height: auto;
+    position: relative;
+    /* Define un ancho máximo para el video si es vertical */
+    max-width: 400px; 
+    margin: 0 auto 20px auto; /* Centrar el video */
+}
+
+/* 2. Asegurar que la etiqueta <video> ocupe todo el nuevo espacio */
+.video-container.video-local video {
+    position: relative; /* Lo cambiamos de 'absolute' a 'relative' */
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto; /* Permite que el alto se ajuste a la proporción original del video */
+}

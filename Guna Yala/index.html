@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guna Yala: Comarca Indígena - Proyecto Trimestral</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>COMARCA GUNA YALA</h1>
+        <p>Un Paraíso Cultural y Natural en el Caribe Panameño</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Inicio</a>
+        <a href="cultura.html">Cultura & Molas</a>
+        <a href="turismo.html">Islas y Turismo</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <main>
+        <section class="introduccion">
+            <h2>Introducción y Descripción General</h2>
+            <p>
+                Guna Yala, anteriormente conocida como San Blas, es una comarca indígena en Panamá habitada principalmente por la etnia Guna. Esta región es mundialmente famosa por sus más de 365 islas de coral, sus costumbres ancestrales y las coloridas **molas**, un arte textil único. Este sitio web documenta la riqueza de esta exposición, resaltando sus aspectos más relevantes.
+            </p>
+        </section>
+
+        <section class="info-tabla">
+            <h2>Datos Clave de Guna Yala</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Dato Relevante</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ubicación</td>
+                        <td>Costa Caribe de Panamá</td>
+                    </tr>
+                    <tr>
+                        <td>Población (aprox.)</td>
+                        <td>43,500 habitantes (Censo 2010)</td>
+                    </tr>
+                    <tr>
+                        <td>Capital</td>
+                        <td>Gaigirgordub (antes El Porvenir)</td>
+                    </tr>
+                    <tr>
+                        <td>Idioma Oficial</td>
+                        <td>Dulegaya (Guna) y Español</td>
+                    </tr>
+                    <tr>
+                        <td>Gobernanza</td>
+                        <td>Sistema autónomo indígena (Congreso General Guna)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="galeria">
+            <h2>Galería de Imágenes (Carrusel Automático)</h2>
+            <div class="carousel-container">
+                <div class="carousel-slide">
+                    <img src="image/isla1.jpg" alt="Isla Guna Yala">
+                    <img src="image/mola1.jpg" alt="Molas Guna">
+                    <img src="image/guna3.jpg" alt="Pueblo Guna">
+                    <img src="image/canoa.webp" alt="Canoa en el mar">
+                    <img src="image/guna.jpg" alt="Mujer Guna">
+                    <img src="image/arrecife.jpg" alt="Vista Aérea">
+                    <img src="image/pintura guna.jpg" alt="Pintura Guna">
+                    <img src="image/choza2.jpg" alt="Cabaña Turística">
+                    <img src="image/reunion.jpg" alt="Congreso Guna">
+                    <img src="image/comia.jpg" alt="Comida Tradicional">
+                </div>
+                
+                <button class="prev" onclick="prevSlide()">&#10094;</button>
+                <button class="next" onclick="nextSlide()">&#10095;</button>
+                <div class="dot-container"></div>
+            </div>
+        </section>
+
+        <section class="multimedia">
+    <h2>Video Explicativo de la Exposición</h2>
+    <div class="video-container video-local"> 
+        <video controls width="100%" height="auto">
+            <source src="video/tiktok.mp4" type="video/mp4">
+            Tu navegador no soporta la etiqueta de video.
+        </video>
+    </div>
+            <p>
+                El video anterior ofrece un recorrido visual por las islas y la vida cotidiana en Guna Yala, sirviendo como complemento a la exposición. Destaca la importancia de la conservación de la cultura y el medio ambiente en esta comarca, un área protegida por sus habitantes.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Proyecto Trimestral | Diseño Web</p>
+        
+    </footer>
+
+    <script>
+        // --- 1. EFECTO "LEVANTAR" EN EL MENÚ ---
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transform = 'translateY(-3px) scale(1.02)';
+                link.style.boxShadow = '0 8px 15px rgba(0, 0, 0, 0.4)';
+            });
+            link.addEventListener('mouseleave', () => {
+                link.style.transform = 'translateY(0) scale(1)';
+                link.style.boxShadow = 'none';
+            });
+        });
+
+        // --- 2. FUNCIONALIDAD DEL CARRUSEL ---
+        let slideIndex = 0;
+        const slides = document.querySelector('.carousel-slide');
+        const images = slides.querySelectorAll('img');
+        const totalImages = images.length;
+
+        function showSlide(index) {
+            if (index >= totalImages) {
+                slideIndex = 0;
+            } else if (index < 0) {
+                slideIndex = totalImages - 1;
+            } else {
+                slideIndex = index;
+            }
+            slides.style.transform = `translateX(${-slideIndex * 100}%)`;
+            updateDots();
+        }
+
+        function nextSlide() {
+            showSlide(slideIndex + 1);
+        }
+
+        function prevSlide() {
+            showSlide(slideIndex - 1);
+        }
+        
+        function updateDots() {
+            const dotContainer = document.querySelector('.dot-container');
+            dotContainer.innerHTML = '';
+            for (let i = 0; i < totalImages; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (i === slideIndex) {
+                    dot.classList.add('active-dot');
+                }
+                dot.addEventListener('click', () => showSlide(i));
+                dotContainer.appendChild(dot);
+            }
+        }
+        
+        showSlide(0);
+        setInterval(() => { nextSlide(); }, 5000);
+    </script>
+    
+</body>
+</html>

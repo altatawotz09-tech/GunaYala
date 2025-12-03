@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura y Molas - Guna Yala</title>
+    <link rel="stylesheet" href="styles.css">
+	<style>
+    /* Estilos para la sección expandible */
+    .expandable-section {
+        background-color: var(--color-fondo-secundario);
+        border-radius: 8px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+        margin-bottom: 25px;
+        overflow: hidden; 
+    }
+    .expandable-header {
+        background-color: var(--color-principal);
+        color: var(--color-fondo-principal);
+        padding: 15px 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.5em;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    .expandable-header:hover {
+        background-color: #008f95;
+    }
+    .expandable-header .arrow {
+        font-size: 1.2em;
+        transition: transform 0.3s ease;
+    }
+    .expandable-content {
+        max-height: 0; 
+        overflow: hidden;
+        transition: max-height 0.5s ease-out;
+        padding: 0 20px; 
+        background-color: #444; 
+    }
+    .expandable-content.active {
+        max-height: 500px; /* Ajusta este valor si tu video es muy alto */
+        padding: 20px; 
+    }
+    .expandable-header.active .arrow {
+        transform: rotate(180deg);
+    }
+    .expandable-content .video-container {
+        margin: 15px 0;
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <h1>CULTURA Y TRADICIONES GUNA</h1>
+        <p>El Corazón del Pueblo Guna</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="cultura.html" class="active">Cultura & Molas</a>
+        <a href="turismo.html">Islas y Turismo</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <main>
+        <section class="molas">
+            <h2>El Arte Textil: Las Molas</h2>
+            <p>
+                La mola es el principal arte textil de la cultura Guna y una pieza clave de su vestimenta tradicional. Consiste en varias capas de tela de diferentes colores que son cosidas con un complejo sistema de apliqué inverso.
+            </p>
+            <p>
+                Cada mola cuenta una historia, representando figuras geométricas, animales de la selva y el mar, o mitos y leyendas del pueblo Guna. Su elaboración es una tradición que se transmite de generación en generación.
+            </p>
+            <img src="image/mola2.jpg" alt="Ejemplo de Arte Mola Guna" style="max-width: 500px; display: block; margin: 20px auto; border-radius: 8px;">
+        </section>
+<section class="expandable-section">
+            <div class="expandable-header" onclick="toggleExpandable()">
+                <span>Descubre un Baile Tradicional Guna</span>
+                <span class="arrow">&#9660;</span> 
+            </div>
+            <div class="expandable-content">
+                <p>
+                    El baile y la música son elementos fundamentales en las celebraciones Guna. A continuación, puedes ver un video que muestra la alegría y el ritmo de una danza tradicional.
+                </p>
+                <div class="video-container">
+    <video controls width="100%" height="auto">
+        <source src="video/baile.mp4" type="video/mp4">
+        Tu navegador no soporta la etiqueta de video.
+    </video>
+</div>
+            </div>
+        </section>
+
+
+        <section class="tradiciones">
+            <h2>Sistema Político y Social</h2>
+            <p>
+                El pueblo Guna se rige por su propio sistema de gobierno, liderado por el Congreso General Guna. Su estructura social se basa en la comunidad, siendo el *Sahila* la máxima autoridad de la aldea. Los *Ibeorgun* son los líderes espirituales y guardianes de las tradiciones.
+            </p>
+
+            <p>
+                Eventos como el Ico-inna (fiesta de la perforación de la nariz) y la Inna-suit (fiesta de la chicha) son celebraciones importantes que mantienen viva la identidad cultural y son esenciales para entender su cosmovisión.
+            </p>
+<p>
+ </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Proyecto Trimestral | Diseño Web</p>
+        
+    </footer>
+    
+    <script>
+function toggleExpandable() {
+    const header = document.querySelector('.expandable-header');
+    const content = document.querySelector('.expandable-content');
+    
+    header.classList.toggle('active');
+    content.classList.toggle('active');
+
+    // Ajuste de max-height para una transición suave
+    if (content.classList.contains('active')) {
+        // Si se va a expandir, calcula la altura real del contenido interno
+        content.style.maxHeight = content.scrollHeight + "px";
+    } else {
+        content.style.maxHeight = "0";
+    }
+}
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transform = 'translateY(-3px) scale(1.02)';
+                link.style.boxShadow = '0 8px 15px rgba(0, 0, 0, 0.4)';
+            });
+            link.addEventListener('mouseleave', () => {
+                link.style.transform = 'translateY(0) scale(1)';
+                link.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

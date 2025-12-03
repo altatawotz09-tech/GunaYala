@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islas y Turismo - Guna Yala</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>ISLAS Y TURISMO EN GUNA YALA</h1>
+        <p>Un Archipiélago de Ensueño en el Caribe</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="cultura.html">Cultura & Molas</a>
+        <a href="turismo.html" class="active">Islas y Turismo</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <main>
+        <section class="introduccion-islas">
+            <h2>El Paraíso de las 365 Islas</h2>
+            <p>
+                Guna Yala es hogar de un impresionante archipiélago compuesto por más de 365 islas e islotes, de los cuales solo unos 40 están habitados. Estas islas, con sus aguas cristalinas, arenas blancas y cocoteros, son un destino de ensueño y la principal atracción turística de la comarca.
+            </p>
+            <img src="image/isla1.jpg" alt="Isla Paradisiaca en Guna Yala" style="max-width: 700px; display: block; margin: 20px auto; border-radius: 8px;">
+        </section>
+
+        <section class="actividades">
+            <h2>Actividades Turísticas Populares</h2>
+            <ul>
+                <li>Snorkel y Buceo: Explora los vibrantes arrecifes de coral y la diversa vida marina.</li>
+                <li>Paseos en Cayo: Visita diferentes islas, cada una con su encanto particular.</li>
+                <li>Convivencia Cultural: Interactúa con las comunidades Guna y aprende sobre sus costumbres.</li>
+                <li>Pesca Artesanal: Participa en la pesca con los locales.</li>
+            </ul>
+        </section>
+
+        <section class="sostenibilidad">
+            <h2>Turismo Sostenible y Respeto Cultural</h2>
+            <p>
+                Es fundamental que los visitantes respeten las normas y tradiciones del pueblo Guna. Se recomienda contratar guías locales y apoyar el comercio justo. El objetivo es un turismo que beneficie a la comunidad y preserve la belleza natural y cultural de Guna Yala para futuras generaciones.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Proyecto Trimestral | Diseño Web</p>
+       
+    </footer>
+    
+    <script>
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transform = 'translateY(-3px) scale(1.02)';
+                link.style.boxShadow = '0 8px 15px rgba(0, 0, 0, 0.4)';
+            });
+            link.addEventListener('mouseleave', () => {
+                link.style.transform = 'translateY(0) scale(1)';
+                link.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
